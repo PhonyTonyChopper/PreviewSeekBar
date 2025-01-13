@@ -13,63 +13,64 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+package com.github.rubensousa.previewseekbar.animator
 
-package com.github.rubensousa.previewseekbar.animator;
-
-import android.widget.FrameLayout;
-
-import com.github.rubensousa.previewseekbar.PreviewBar;
+import android.widget.FrameLayout
+import com.github.rubensousa.previewseekbar.PreviewBar
 
 /**
  * Animates the FrameLayout container that has the View responsible for showing a preview.
- * <p>
- * Default implementations: {@link PreviewFadeAnimator} and {@link PreviewMorphAnimator}
+ *
+ *
+ * Default implementations: [PreviewFadeAnimator] and [PreviewMorphAnimator]
  */
-public interface PreviewAnimator {
-
+interface PreviewAnimator {
     /**
-     * Use {@link PreviewBar#getProgress()} and {@link PreviewBar#getMax()}
+     * Use [PreviewBar.getProgress] and [PreviewBar.getMax]
      * to determine how much the preview should move
      *
      * @param previewView The view that displays the preview
      * @param previewBar  The PreviewBar that's responsible for this preview
      */
-    void move(FrameLayout previewView, PreviewBar previewBar);
+    fun move(previewView: FrameLayout?, previewBar: PreviewBar?)
 
     /**
      * Animates the preview appearance.
-     * <p>
+     *
+     *
      * Please note that any animations started by
-     * {@link PreviewAnimator#move(FrameLayout, PreviewBar)}
-     * or {@link PreviewAnimator#hide(FrameLayout, PreviewBar)} might still be running
-     * <p>
+     * [PreviewAnimator.move]
+     * or [PreviewAnimator.hide] might still be running
+     *
+     *
      *
      * @param previewView The view that displays the preview
      * @param previewBar  The PreviewBar that's responsible for this preview
      */
-    void show(FrameLayout previewView, PreviewBar previewBar);
+    fun show(previewView: FrameLayout?, previewBar: PreviewBar?)
 
     /**
      * Animates the preview disappearance.
-     * <p>
+     *
+     *
      * Please note that any animations started by
-     * {@link PreviewAnimator#move(FrameLayout, PreviewBar)}
-     * or {@link PreviewAnimator#show(FrameLayout, PreviewBar)} might still be running
-     * <p>
+     * [PreviewAnimator.move]
+     * or [PreviewAnimator.show] might still be running
+     *
+     *
      *
      * @param previewView The view that displays the preview
      * @param previewBar  The PreviewBar that's responsible for this preview
      */
-    void hide(FrameLayout previewView, PreviewBar previewBar);
+    fun hide(previewView: FrameLayout?, previewBar: PreviewBar?)
 
     /**
-     * Cancels any animation started by {@link PreviewAnimator#move(FrameLayout, PreviewBar)},
-     * {@link PreviewAnimator#show(FrameLayout, PreviewBar)}
-     * or {@link PreviewAnimator#hide(FrameLayout, PreviewBar)}
+     * Cancels any animation started by [PreviewAnimator.move],
+     * [PreviewAnimator.show]
+     * or [PreviewAnimator.hide]
      *
      * @param previewView The view that displays the preview
      * @param previewBar  The PreviewBar that's responsible for this preview
      */
-    void cancel(FrameLayout previewView, PreviewBar previewBar);
-
+    fun cancel(previewView: FrameLayout?, previewBar: PreviewBar?)
 }

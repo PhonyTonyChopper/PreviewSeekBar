@@ -1,5 +1,8 @@
-apply plugin: 'com.android.library'
-apply from: rootProject.file('gradle/publish.gradle')
+plugins {
+    id 'com.android.library'
+    id 'kotlin-android'
+    id 'maven-publish'
+}
 
 android {
     compileSdk versions.compileSdk
@@ -10,17 +13,28 @@ android {
         targetSdk versions.targetSdk
     }
 
+    def javaVersion = JavaVersion.VERSION_17
+    compileOptions {
+        sourceCompatibility javaVersion
+        targetCompatibility javaVersion
+
+        kotlinOptions.freeCompilerArgs += ['-module-name', "${LIBRARY_GROUP}.${LIBRARY_ARTIFACT}-media3"]
+    }
+}
+
+project.afterEvaluate {
     publishing {
-        singleVariant('release') {
-            withSourcesJar()
-            withJavadocJar()
+        publications {
+            release(MavenPublication) {
+                from components.release
+            }
         }
     }
 }
 
 dependencies {
     api project(':previewseekbar')
-    implementation "androidx.core:core:$versions.core"
+    api "androidx.core:core-ktx:$versions.core"
     implementation "androidx.media3:media3-exoplayer:$versions.media3"
     implementation "androidx.media3:media3-ui:$versions.media3"
     implementation "androidx.annotation:annotation:$versions.annotation"

@@ -13,132 +13,127 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+package com.github.rubensousa.previewseekbar
 
-package com.github.rubensousa.previewseekbar;
+import android.widget.FrameLayout
+import androidx.annotation.ColorInt
+import androidx.annotation.ColorRes
+import com.github.rubensousa.previewseekbar.PreviewBar.OnPreviewVisibilityListener
+import com.github.rubensousa.previewseekbar.animator.PreviewAnimator
 
-
-import android.widget.FrameLayout;
-
-import androidx.annotation.ColorInt;
-import androidx.annotation.ColorRes;
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-
-import com.github.rubensousa.previewseekbar.animator.PreviewAnimator;
 
 /**
  * A progress bar that displays a preview when it's scrubbed.
- * <p>
- * Default implementation: {@link PreviewSeekBar}
+ *
+ *
+ * Default implementation: [PreviewSeekBar]
  */
-public interface PreviewBar {
-
+interface PreviewBar {
     /**
      * @return the current progress
      */
-    int getProgress();
+    fun getProgress(): Int
 
     /**
      * @return the maximum value that the progress can have
      */
-    int getMax();
+    fun getMax(): Int
 
     /**
      * @return the radius of the draggable thumb of this Bar
      */
-    int getThumbOffset();
+    fun getThumbOffset(): Int
 
     /**
      * @return the color of the scrubber
      */
-    int getScrubberColor();
+    fun getScrubberColor(): Int
 
     /**
      * @return true if the preview is currently shown, false otherwise
      */
-    boolean isShowingPreview();
+    fun isShowingPreview(): Boolean
 
     /**
      * @return true if the preview mode is enabled, false otherwise
      */
-    boolean isPreviewEnabled();
+    fun isPreviewEnabled(): Boolean
 
     /**
      * @param enabled true if the preview view should be shown when this PreviewBar is scrubbed
      */
-    void setPreviewEnabled(boolean enabled);
+    fun setPreviewEnabled(enabled: Boolean)
 
     /**
      * Starts displaying the preview above this bar
      */
-    void showPreview();
+    fun showPreview()
 
     /**
      * Hides the preview displaying above this bar
      */
-    void hidePreview();
+    fun hidePreview()
 
     /**
      * @param autoHide true if the preview should be hidden when the user stops touching this bar
      */
-    void setAutoHidePreview(boolean autoHide);
+    fun setAutoHidePreview(autoHide: Boolean)
 
     /**
      * @param animator a custom animator that'll animate the preview layout above this bar
      */
-    void setPreviewAnimator(@NonNull PreviewAnimator animator);
+    fun setPreviewAnimator(animator: PreviewAnimator)
 
     /**
      * @param enabled true if the preview view should be animated
      */
-    void setPreviewAnimationEnabled(boolean enabled);
+    fun setPreviewAnimationEnabled(enabled: Boolean)
 
     /**
-     * Sets a {@link PreviewLoader} that'll display preview during calls to
-     * {@link OnScrubListener#onScrubMove(PreviewBar, int, boolean)}}
+     * Sets a [PreviewLoader] that'll display preview during calls to
+     * [OnScrubListener.onScrubMove]}
      *
      * @param previewLoader a PreviewLoader that'll display previews
-     *                      or null to clear the current one
+     * or null to clear the current one
      */
-    void setPreviewLoader(@Nullable PreviewLoader previewLoader);
+    fun setPreviewLoader(previewLoader: PreviewLoader?)
 
     /**
      * @param color the color for the thumb that displays the current progress
      */
-    void setPreviewThumbTint(@ColorInt int color);
+    fun setPreviewThumbTint(@ColorInt color: Int)
 
     /**
      * @param colorResource the color resource to apply to the thumb that displays
-     *                      the current progress
+     * the current progress
      */
-    void setPreviewThumbTintResource(@ColorRes int colorResource);
+    fun setPreviewThumbTintResource(@ColorRes colorResource: Int)
 
     /**
      * The view passed here must share the same parent as the PreviewBar
      *
      * @param previewView the preview that's displayed when this PreviewBar is scrubbed.
      */
-    void attachPreviewView(@NonNull FrameLayout previewView);
+    fun attachPreviewView(previewView: FrameLayout)
 
-    void addOnScrubListener(OnScrubListener listener);
+    fun addOnScrubListener(listener: OnScrubListener?)
 
-    void removeOnScrubListener(OnScrubListener listener);
+    fun removeOnScrubListener(listener: OnScrubListener?)
 
-    void addOnPreviewVisibilityListener(OnPreviewVisibilityListener listener);
+    fun addOnPreviewVisibilityListener(listener: OnPreviewVisibilityListener?)
 
-    void removeOnPreviewVisibilityListener(OnPreviewVisibilityListener listener);
+    fun removeOnPreviewVisibilityListener(listener: OnPreviewVisibilityListener?)
 
     /**
      * Listener for Preview scrub events
      */
     interface OnScrubListener {
-
         /**
          * Is called when the user started scrubbing this PreviewBar
          *
          * @param previewBar the PreviewBar that started being scrubbed
          */
-        void onScrubStart(PreviewBar previewBar);
+        fun onScrubStart(previewBar: PreviewBar?)
 
         /**
          * Is called when this PreviewBar is being scrubbed by the user or manually.
@@ -147,27 +142,24 @@ public interface PreviewBar {
          * @param progress   the current progress
          * @param fromUser   true if this event was triggered by the user or false otherwise
          */
-        void onScrubMove(PreviewBar previewBar, int progress, boolean fromUser);
+        fun onScrubMove(previewBar: PreviewBar?, progress: Int, fromUser: Boolean)
 
         /**
          * Is called when the user stopped scrubbing this PreviewBar
          *
          * @param previewBar the PreviewBar that was scrubbed
          */
-        void onScrubStop(PreviewBar previewBar);
+        fun onScrubStop(previewBar: PreviewBar?)
     }
 
     /**
      * Listener for visibility change events
      */
     interface OnPreviewVisibilityListener {
-
         /**
          * @param previewBar       the PreviewBar that contains the preview
          * @param isPreviewShowing true if the preview is now showing, false otherwise
          */
-        void onVisibilityChanged(PreviewBar previewBar, boolean isPreviewShowing);
+        fun onVisibilityChanged(previewBar: PreviewBar?, isPreviewShowing: Boolean)
     }
-
-
 }
